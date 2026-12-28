@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kashmir Snow Rally — Three.js Technique Sandbox</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121820'/%3E%3Cpolygon points='4,26 14,9 22,20 26,14 30,26' fill='%23e7f0f8'/%3E%3C/svg%3E" />
+  <meta name="description" content="Interactive Three.js snow rally scene in Kashmir with a boxy 4x4 chase camera and toggleable rendering techniques." />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="canvas-root" aria-label="Kashmir Snow Rally 3D Viewport"></div>
+
+  <!-- Top-left scene header & telemetry -->
+  <header class="hud-badge" id="hud-header">
+    <div class="hud-title-row">
+      <h1>Kashmir Snow Rally</h1>
+      <span class="hud-stage-tag" id="baseline-tag">Flat · 1 Light</span>
+    </div>
+    <div class="hud-telemetry" aria-live="polite">
+      <div class="metric">
+        <span class="metric-label">SPEED</span>
+        <span class="metric-value" id="hud-speed">0</span>
+        <span class="metric-unit">km/h</span>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric">
+        <span class="metric-label">FPS</span>
+        <span class="metric-value" id="hud-fps">60</span>
+      </div>
+      <div class="metric-divider"></div>
+      <div class="metric">
+        <span class="metric-label">ACTIVE</span>
+        <span class="metric-value" id="hud-active-count">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Top-right Techniques Switchboard -->
+  <aside class="switchboard" id="technique-panel" aria-label="Rendering Techniques">
+    <div class="switchboard-header">
+      <div>
+        <h2 class="switchboard-title">Techniques</h2>
+        <p class="switchboard-subtitle" id="switchboard-subtitle">Baseline: plain flat materials + 1 light</p>
+      </div>
+      <button type="button" class="icon-btn" id="btn-toggle-panel" aria-expanded="true" title="Collapse panel">
+        <span id="panel-chevron">▾</span>
+      </button>
+    </div>
+
+    <div class="switchboard-body" id="switchboard-body">
+      <div class="switchboard-bulk" id="switchboard-bulk" hidden>
+        <button type="button" class="bulk-btn" id="btn-all-off">All Off (Baseline)</button>
+        <button type="button" class="bulk-btn" id="btn-all-on">All On</button>
+      </div>
+      <div class="switch-list" id="technique-list"></div>
+    </div>
+  </aside>
+
+  <!-- Bottom-center drive & camera controls -->
+  <nav class="control-dock" aria-label="Scene Controls">
+    <button type="button" class="dock-btn active" id="btn-drive-mode" title="Toggle Auto-Drive vs Manual WASD/Arrows">
+      Auto Drive
+    </button>
+    <button type="button" class="dock-btn" id="btn-pause" title="Pause / Resume simulation (Space)">
+      Pause
+    </button>
+    <button type="button" class="dock-btn active" id="btn-camera-mode" title="Toggle Chase Camera vs Free Orbit (C)">
+      Chase Cam
+    </button>
+    <button type="button" class="dock-btn" id="btn-reset" title="Reset 4x4 to starting straight (R)">
+      Reset
+    </button>
+  </nav>
+
+  <div class="manual-hint" id="manual-hint" hidden>
+    Drive with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or Arrow keys · <kbd>Space</kbd> Pause · <kbd>C</kbd> Camera
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
